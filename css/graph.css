@@ -1,0 +1,62 @@
+.graph-panel {
+  position: relative;
+}
+
+canvas {
+  touch-action: none;
+}
+
+.unit-circle-container {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.formula-library-wrap {
+  padding: 18px;
+}
+
+.formula-search-row {
+  margin-bottom: 16px;
+}
+
+.formula-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.formula-card {
+  background: rgba(8, 16, 26, 0.95);
+  border: 1px solid rgba(120, 227, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.formula-card h4 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.formula-card code {
+  display: block;
+  padding: 10px 12px;
+  background: rgba(120, 227, 255, 0.06);
+  border-radius: 10px;
+  color: var(--cyan);
+}
+
+.formula-meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.formula-card button {
+  margin-top: 12px;
+  width: 100%;
+  background: rgba(120, 227, 255, 0.08);
+  border: 1px solid rgba(120, 227, 255, 0.16);
+  color: var(--text);
+}

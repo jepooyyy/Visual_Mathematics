@@ -1,0 +1,117 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.metric-card {
+  padding: 18px 16px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.metric-card.accent {
+  background: linear-gradient(135deg, rgba(120, 227, 255, 0.12), rgba(164, 131, 255, 0.18));
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.metric-card strong {
+  font-size: clamp(1.7rem, 2vw, 2.4rem);
+  font-family: "Orbitron", sans-serif;
+}
+
+.metric-card small {
+  color: var(--cyan);
+  font-size: 0.72rem;
+}
+
+.visual-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(200px, 0.8fr);
+  gap: 18px;
+}
+
+.inspector-panel {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inspector-panel h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-family: "Orbitron", sans-serif;
+}
+
+.coord-readout {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 12px 14px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.coord-readout strong {
+  color: var(--cyan);
+  font-size: 1.2rem;
+}
+
+.mini-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mini-stat-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(120, 227, 255, 0.04);
+  border: 1px solid rgba(120, 227, 255, 0.1);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.mini-stat-list strong {
+  color: var(--text);
+}
+
+.graph-overlay {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.graph-panel.large {
+  position: relative;
+}
+
+.graph-overlay button {
+  background: rgba(7, 15, 24, 0.82);
+  border: 1px solid rgba(120, 227, 255, 0.18);
+  color: var(--text);
+  min-width: 52px;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid,
+  .visual-overview {
+    grid-template-columns: 1fr;
+  }
+}

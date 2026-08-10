@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRI-CALC PHYSICS VISUALIZER</title>
+    <meta
+      name="description"
+      content="Futuristic interactive mathematical and physics laboratory for trigonometry, calculus, coordinate geometry, polar graphs, spirals, vectors, and motion."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/graph.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="status-bar">
+        <div class="brand-block">
+          <span class="brand-sigil">△</span>
+          <div>
+            <div class="brand-title">TRI-CALC</div>
+            <div class="brand-subtitle">PHYSICS VISUALIZER</div>
+          </div>
+        </div>
+        <div class="status-stack">
+          <span class="status-pill online">SYSTEM ONLINE</span>
+          <span class="status-pill online">VISUALIZATION ENGINE ACTIVE</span>
+          <span class="status-pill online">PHYSICS ENGINE ACTIVE</span>
+          <span class="status-pill online">CALCULUS ENGINE ACTIVE</span>
+        </div>
+        <div class="status-meta">
+          <span id="module-status">Module: Dashboard</span>
+          <span id="equation-status">Equation: None</span>
+          <span id="fps-status">FPS: --</span>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <nav class="nav-panel">
+          <button class="nav-item active" data-module="dashboard">Dashboard</button>
+          <button class="nav-item" data-module="trigonometry">Trigonometry</button>
+          <button class="nav-item" data-module="calculus">Calculus</button>
+          <button class="nav-item" data-module="geometry">Coordinate Geometry</button>
+          <button class="nav-item" data-module="polar">Polar Coordinates</button>
+          <button class="nav-item" data-module="spirals">Spirals</button>
+          <button class="nav-item" data-module="vectors">Vectors</button>
+          <button class="nav-item" data-module="motion">Motion &amp; Kinematics</button>
+          <button class="nav-item" data-module="forces">Forces</button>
+          <button class="nav-item" data-module="energy">Energy</button>
+          <button class="nav-item" data-module="waves">Waves &amp; Oscillations</button>
+          <button class="nav-item" data-module="optics">Optics</button>
+          <button class="nav-item" data-module="threeD">3D Laboratory</button>
+          <button class="nav-item" data-module="formula-library">Formula Library</button>
+          <button class="nav-item" data-module="learning-lab">Learning Lab</button>
+          <button class="nav-item" data-module="tests">Practice &amp; Tests</button>
+          <button class="nav-item" data-module="whiteboard">Whiteboard</button>
+          <button class="nav-item" data-module="developer">Developer Self-Test</button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <section class="module-panel active" data-module="dashboard">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">System Overview</p>
+              <h1>Dashboard</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="ghost-button" id="dashboard-reset">Reset Scene</button>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="metric-card accent">
+              <span class="card-label">Analytic Engine</span>
+              <strong>92%</strong>
+              <small>Stable</small>
+            </div>
+            <div class="metric-card">
+              <span class="card-label">Graph Resolution</span>
+              <strong>4K</strong>
+              <small>Adaptive</small>
+            </div>
+            <div class="metric-card">
+              <span class="card-label">Physics Sync</span>
+              <strong>60 FPS</strong>
+              <small>Live</small>
+            </div>
+            <div class="metric-card">
+              <span class="card-label">Signal Integrity</span>
+              <strong>99.8%</strong>
+              <small>Nominal</small>
+            </div>
+          </div>
+
+          <div class="visual-overview">
+            <div class="graph-panel large">
+              <canvas id="mainGraphCanvas" width="1200" height="560"></canvas>
+              <div class="graph-overlay">
+                <button id="zoom-in-btn">＋</button>
+                <button id="zoom-out-btn">－</button>
+                <button id="reset-view-btn">Reset</button>
+                <button id="fullscreen-btn">Full</button>
+              </div>
+            </div>
+            <div class="inspector-panel">
+              <h3>Live Coordinates</h3>
+              <div class="coord-readout">
+                <span>X</span><strong id="coord-x">0</strong>
+                <span>Y</span><strong id="coord-y">0</strong>
+              </div>
+              <div class="mini-stat-list">
+                <div><span>Active Curves</span><strong id="curve-count">0</strong></div>
+                <div><span>Vector Field</span><strong>ON</strong></div>
+                <div><span>Grid Type</span><strong>Cartesian</strong></div>
+              </div>
+              <div class="equation-box">
+                <span>Current Equation</span>
+                <code id="active-equation-box">sin(x)</code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="trigonometry">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Wave Analysis</p>
+              <h1>Trigonometry</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" data-action="trig-play">Play</button>
+              <button class="ghost-button" data-action="trig-pause">Pause</button>
+              <button class="ghost-button" data-action="trig-reset">Reset</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="trigCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Amplitude A <input type="range" id="trig-a" min="0.2" max="4" step="0.1" value="1.5" /></label>
+              <label>Frequency B <input type="range" id="trig-b" min="0.2" max="5" step="0.1" value="1.2" /></label>
+              <label>Phase C <input type="range" id="trig-c" min="-6.28" max="6.28" step="0.1" value="0.3" /></label>
+              <label>Vertical D <input type="range" id="trig-d" min="-3" max="3" step="0.1" value="0.3" /></label>
+              <label>Mode
+                <select id="trig-mode">
+                  <option value="sin">sin(x)</option>
+                  <option value="cos">cos(x)</option>
+                  <option value="tan">tan(x)</option>
+                  <option value="sec">sec(x)</option>
+                  <option value="csc">csc(x)</option>
+                  <option value="cot">cot(x)</option>
+                  <option value="asin">asin(x)</option>
+                  <option value="acos">acos(x)</option>
+                  <option value="atan">atan(x)</option>
+                </select>
+              </label>
+              <div class="equation-box"><code id="trig-equation">y = 1.5 sin(1.2x + 0.3) + 0.3</code></div>
+              <div class="unit-circle-container">
+                <canvas id="unitCircleCanvas" width="260" height="260"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="calculus">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Rate and Accumulation</p>
+              <h1>Calculus</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" data-action="calc-play">Play</button>
+              <button class="ghost-button" data-action="calc-pause">Pause</button>
+              <button class="ghost-button" data-action="calc-reset">Reset</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="calculusCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Function
+                <select id="calc-function">
+                  <option value="sin(x)">sin(x)</option>
+                  <option value="x^2-2">x² - 2</option>
+                  <option value="x^3-3x">x³ - 3x</option>
+                  <option value="exp(x)-1">eˣ - 1</option>
+                  <option value="sqrt(x)">√x</option>
+                </select>
+              </label>
+              <label>Point x <input type="range" id="calc-x" min="-4" max="4" step="0.1" value="0.8" /></label>
+              <label>Lower Bound <input type="range" id="calc-a" min="-4" max="4" step="0.1" value="-2" /></label>
+              <label>Upper Bound <input type="range" id="calc-b" min="-4" max="4" step="0.1" value="2" /></label>
+              <label>Rectangles <input type="range" id="calc-n" min="4" max="40" step="1" value="10" /></label>
+              <label>Riemann Method
+                <select id="calc-riemann">
+                  <option value="left">Left</option>
+                  <option value="midpoint">Midpoint</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+              <div class="equation-box"><code id="calc-readout">f(x) = sin(x)</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="geometry">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Analytic Plane</p>
+              <h1>Coordinate Geometry</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="geometryCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>A point x <input type="range" id="geo-p1x" min="-6" max="6" step="0.1" value="-2" /></label>
+              <label>A point y <input type="range" id="geo-p1y" min="-4" max="4" step="0.1" value="1" /></label>
+              <label>B point x <input type="range" id="geo-p2x" min="-6" max="6" step="0.1" value="3" /></label>
+              <label>B point y <input type="range" id="geo-p2y" min="-4" max="4" step="0.1" value="-2" /></label>
+              <div class="equation-box"><code id="geo-readout">Distance = 5.10 | Midpoint = (0.50, -0.50)</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="polar">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Circular Coordinates</p>
+              <h1>Polar Coordinates</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" data-action="polar-play">Play</button>
+              <button class="ghost-button" data-action="polar-pause">Pause</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="polarCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Equation
+                <select id="polar-equation">
+                  <option value="theta">r = θ</option>
+                  <option value="1+sin(theta)" selected>r = 1 + sin(θ)</option>
+                  <option value="1+cos(theta)">r = 1 + cos(θ)</option>
+                  <option value="2+2*cos(theta)">r = 2 + 2cos(θ)</option>
+                  <option value="sin(5*theta)">r = sin(5θ)</option>
+                  <option value="cos(4*theta)">r = cos(4θ)</option>
+                </select>
+              </label>
+              <label>Angle Step <input type="range" id="polar-step" min="0.01" max="0.2" step="0.01" value="0.05" /></label>
+              <div class="equation-box"><code id="polar-readout">r = 1 + sin(θ)</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="spirals">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Logarithmic Growth</p>
+              <h1>Spirals</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="spiralCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Type
+                <select id="spiral-type">
+                  <option value="archimedean">Archimedean</option>
+                  <option value="logarithmic">Logarithmic</option>
+                  <option value="fermat">Fermat</option>
+                  <option value="golden">Golden</option>
+                  <option value="rose">Rose</option>
+                </select>
+              </label>
+              <label>Radius <input type="range" id="spiral-a" min="0.5" max="5" step="0.1" value="1.3" /></label>
+              <label>Growth <input type="range" id="spiral-b" min="0.1" max="1.5" step="0.05" value="0.45" /></label>
+              <label>Turns <input type="range" id="spiral-turns" min="1" max="12" step="1" value="5" /></label>
+              <label>Particles <input type="range" id="spiral-particles" min="20" max="500" step="10" value="180" /></label>
+              <label>Animation Speed <input type="range" id="spiral-speed" min="0.2" max="3" step="0.1" value="1" /></label>
+              <div class="equation-box"><code id="spiral-readout">r = a + bθ</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="vectors">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Linear Operators</p>
+              <h1>Vectors</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="vectorCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>v1 x <input type="range" id="vec1x" min="-6" max="6" step="0.2" value="3" /></label>
+              <label>v1 y <input type="range" id="vec1y" min="-6" max="6" step="0.2" value="2" /></label>
+              <label>v2 x <input type="range" id="vec2x" min="-6" max="6" step="0.2" value="-1" /></label>
+              <label>v2 y <input type="range" id="vec2y" min="-6" max="6" step="0.2" value="3" /></label>
+              <div class="equation-box"><code id="vector-readout">|v| = 3.61, θ = 33.7°</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="motion">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Kinematics</p>
+              <h1>Motion &amp; Kinematics</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" data-action="motion-play">Play</button>
+              <button class="ghost-button" data-action="motion-pause">Pause</button>
+              <button class="ghost-button" data-action="motion-reset">Reset</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="motionCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Initial velocity <input type="range" id="motion-v0" min="5" max="90" step="1" value="42" /></label>
+              <label>Launch angle <input type="range" id="motion-angle" min="10" max="80" step="1" value="54" /></label>
+              <label>Gravity <input type="range" id="motion-g" min="1" max="20" step="0.5" value="9.8" /></label>
+              <label>Start height <input type="range" id="motion-h0" min="0" max="20" step="0.5" value="2" /></label>
+              <div class="equation-box"><code id="motion-readout">Range = 0 m | Max Height = 0 m</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="forces">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Dynamics</p>
+              <h1>Forces</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="forcesCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Mass <input type="range" id="force-mass" min="1" max="50" step="1" value="8" /></label>
+              <label>Applied Force <input type="range" id="force-f" min="0" max="150" step="1" value="55" /></label>
+              <label>Friction <input type="range" id="force-friction" min="0" max="40" step="1" value="14" /></label>
+              <div class="equation-box"><code id="force-readout">F = ma, a = 5.13 m/s²</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="energy">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Conservation</p>
+              <h1>Energy</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="energyCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Mass <input type="range" id="energy-mass" min="1" max="30" step="0.5" value="8" /></label>
+              <label>Height <input type="range" id="energy-height" min="1" max="50" step="1" value="18" /></label>
+              <label>Velocity <input type="range" id="energy-velocity" min="0" max="30" step="0.5" value="12" /></label>
+              <div class="equation-box"><code id="energy-readout">KE = 576 J | PE = 1411 J</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="waves">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Oscillatory Systems</p>
+              <h1>Waves &amp; Oscillations</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" data-action="wave-play">Play</button>
+              <button class="ghost-button" data-action="wave-pause">Pause</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="waveCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Amplitude <input type="range" id="wave-amplitude" min="0.2" max="3" step="0.1" value="1.3" /></label>
+              <label>Wavelength <input type="range" id="wave-wavelength" min="1" max="12" step="0.2" value="5.5" /></label>
+              <label>Frequency <input type="range" id="wave-frequency" min="0.5" max="4" step="0.1" value="1.8" /></label>
+              <div class="equation-box"><code id="wave-readout">v = fλ = 9.9 m/s</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="optics">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Light and Imaging</p>
+              <h1>Optics</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="opticsCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Incident Angle <input type="range" id="optics-angle" min="5" max="80" step="1" value="35" /></label>
+              <label>Refractive Index <input type="range" id="optics-n" min="1" max="2.2" step="0.05" value="1.33" /></label>
+              <div class="equation-box"><code id="optics-readout">n₁ sin θ₁ = n₂ sin θ₂</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="threeD">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Spatial Visualization</p>
+              <h1>3D Laboratory</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel three-panel">
+              <canvas id="threeCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Radius <input type="range" id="three-radius" min="1" max="10" step="0.2" value="4" /></label>
+              <label>Turns <input type="range" id="three-turns" min="1" max="10" step="0.5" value="4" /></label>
+              <div class="equation-box"><code id="three-readout">x = r cos(t), y = r sin(t), z = at</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="formula-library">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Reference</p>
+              <h1>Formula Library</h1>
+            </div>
+          </div>
+          <div class="formula-library-wrap">
+            <div class="formula-search-row">
+              <input id="formula-search" type="search" placeholder="Search formulas..." />
+            </div>
+            <div id="formula-list" class="formula-list"></div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="learning-lab">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Guided Learning</p>
+              <h1>Derivative Visualization &amp; Analysis Center</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="derivativeCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Function <input id="derivative-function" type="text" value="x^2" /></label>
+              <label>Point x <input type="range" id="derivative-point" min="-5" max="5" step="0.1" value="1" /></label>
+              <label>Derivative Order
+                <select id="derivative-order">
+                  <option value="1">First derivative</option>
+                  <option value="2">Second derivative</option>
+                  <option value="3">Third derivative</option>
+                </select>
+              </label>
+              <div class="control-row compact">
+                <button class="accent-button" id="derivative-play">Play</button>
+                <button class="ghost-button" id="derivative-pause">Pause</button>
+                <button class="ghost-button" id="derivative-reset">Reset</button>
+              </div>
+              <div class="equation-box"><code id="derivative-readout">f(x) = x^2 | f'(1) = 2</code></div>
+              <div class="equation-box"><code id="derivative-analysis">Critical points: none | Increasing: x > 0 | Decreasing: x < 0</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="tests">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Assessment</p>
+              <h1>Practice &amp; Tests</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="control-panel">
+              <label>Difficulty
+                <select id="test-difficulty">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                  <option value="Expert">Expert</option>
+                </select>
+              </label>
+              <label>Topic
+                <select id="test-topic">
+                  <option value="all">All topics</option>
+                  <option value="trigonometry">Trigonometry</option>
+                  <option value="calculus">Calculus</option>
+                  <option value="vectors">Vectors</option>
+                  <option value="physics">Physics</option>
+                </select>
+              </label>
+              <div class="control-row compact">
+                <button class="accent-button" id="test-practice">Practice Mode</button>
+                <button class="ghost-button" id="test-challenge">Challenge Mode</button>
+                <button class="ghost-button" id="test-submit">Submit</button>
+              </div>
+              <div id="test-question-container" class="equation-box">No question loaded yet.</div>
+            </div>
+            <div class="control-panel">
+              <h3>Progress</h3>
+              <div class="mini-stat-list">
+                <div><span>Score</span><strong id="test-score">0%</strong></div>
+                <div><span>Attempts</span><strong id="test-attempts">0</strong></div>
+                <div><span>Mastery</span><strong id="test-mastery">Needs Review</strong></div>
+              </div>
+              <div id="test-history" class="equation-box">No history available.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="whiteboard">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Annotate</p>
+              <h1>Interactive Whiteboard</h1>
+            </div>
+            <div class="control-row compact">
+              <button class="accent-button" id="wb-pen">Pen</button>
+              <button class="ghost-button" id="wb-eraser">Eraser</button>
+              <button class="ghost-button" id="wb-clear">Clear</button>
+              <button class="ghost-button" id="wb-save">Save</button>
+              <button class="ghost-button" id="wb-export">Export PNG</button>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="graph-panel">
+              <canvas id="whiteboardCanvas" width="900" height="500"></canvas>
+            </div>
+            <div class="control-panel">
+              <label>Tool <select id="wb-tool"><option value="pen">Pen</option><option value="eraser">Eraser</option><option value="line">Line</option><option value="arrow">Arrow</option></select></label>
+              <label>Stroke Size <input type="range" id="wb-size" min="1" max="18" step="1" value="4" /></label>
+              <label>Color <input type="color" id="wb-color" value="#78e3ff" /></label>
+              <div class="equation-box"><code id="whiteboard-state">Whiteboard ready.</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-panel" data-module="developer">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Diagnostics</p>
+              <h1>Developer Self-Test</h1>
+            </div>
+          </div>
+          <div class="module-layout two-column">
+            <div class="control-panel">
+              <div class="control-row compact">
+                <button class="accent-button" id="dev-run-tests">Run Self-Test</button>
+              </div>
+              <div id="dev-test-output" class="equation-box">Ready to run diagnostics.</div>
+            </div>
+            <div class="control-panel">
+              <h3>Verification checklist</h3>
+              <ul>
+                <li>Graph engine</li>
+                <li>Equation parser</li>
+                <li>Derivative engine</li>
+                <li>Integral engine</li>
+                <li>Physics engine</li>
+                <li>Waves and motion</li>
+                <li>Storage and export</li>
+                <li>UI module switching</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="command-palette" class="command-palette hidden">
+      <div class="command-box">
+        <div class="command-header">Command Palette</div>
+        <input id="command-input" type="text" placeholder="Try: derivative x^2, show unit circle, projectile motion" />
+        <div id="command-results" class="command-results"></div>
+      </div>
+    </div>
+
+    <div id="tutorial-modal" class="tutorial-modal hidden">
+      <div class="tutorial-box">
+        <div class="tutorial-header">
+          <strong id="tutorial-title">Tutorial</strong>
+          <button id="tutorial-close">Close</button>
+        </div>
+        <div id="tutorial-content" class="tutorial-content"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@12.4.2/lib/browser/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+    <script src="js/math-engine.js"></script>
+    <script src="js/graph-engine.js"></script>
+    <script src="js/animation-engine.js"></script>
+    <script src="js/physics-engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/trig.js"></script>
+    <script src="js/calculus.js"></script>
+    <script src="js/geometry.js"></script>
+    <script src="js/polar.js"></script>
+    <script src="js/spirals.js"></script>
+    <script src="js/vectors.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/energy.js"></script>
+    <script src="js/waves.js"></script>
+    <script src="js/forces.js"></script>
+    <script src="js/optics.js"></script>
+    <script src="js/three-lab.js"></script>
+    <script src="js/learning-core.js"></script>
+    <script src="js/derivative-lab.js"></script>
+    <script src="js/tutorials.js"></script>
+    <script src="js/tests.js"></script>
+    <script src="js/whiteboard.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
